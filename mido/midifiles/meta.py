@@ -323,12 +323,9 @@ class MetaSpec_smpte_offset(MetaSpec):
         message.sub_frames = data[4]
 
     def encode(self, message):
-        frame_rate_lookup = _smpte_framerate_encode[message.frame_rate] << 6
-        return [frame_rate_lookup | message.hours,
-                message.minutes,
-                message.seconds,
-                message.frames,
-                message.sub_frames]
+        frame_rate_code = _smpte_framerate_encode[message.frame_rate]
+        first_byte = (frame_rate_code << 6) | (message.hours & 0x3f)
+        return [first_byte, message.minutes, message.seconds, message.frames, message.sub_frames]
 
     def check(self, name, value):
         if name == 'frame_rate':
