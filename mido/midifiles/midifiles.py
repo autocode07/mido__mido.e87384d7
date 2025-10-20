@@ -232,8 +232,8 @@ def write_chunk(outfile, name, data):
     """Write an IFF chunk to the file.
 
     `name` must be a bytestring."""
-    outfile.write(name)
-    outfile.write(struct.pack('>L', len(data)))
+    header = struct.pack('>4sL', name, len(data))
+    outfile.write(header)
     outfile.write(data)
 
 
