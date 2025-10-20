@@ -15,7 +15,8 @@ class BaseMessage(object):
         raise NotImplemented
 
     def bytes(self):
-        raise NotImplemented
+        """TODO: Implement this function"""
+        return encode_message(vars(self))
 
     def bin(self):
         """Encode message and return as a bytearray.
