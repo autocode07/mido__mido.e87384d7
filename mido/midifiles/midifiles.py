@@ -83,6 +83,7 @@ def read_bytes(infile, size):
 
 
 def _dbg(text=''):
+    """TODO: Implement this function"""
     print(text)
 
 
